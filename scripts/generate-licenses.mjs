@@ -65,6 +65,28 @@ function findLicenseText(pkgDir) {
   return null;
 }
 
+// Version-specific metadata recovered from the previous license report (R09).
+const licenseFallbacks = {
+  "esbuild@0.28.2": {
+    "license": "MIT",
+    "author": "",
+    "repository": "git+https://github.com/evanw/esbuild.git",
+    "licenseText": "MIT License\n\nCopyright (c) 2020 Evan Wallace\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "tsx@4.23.15": {
+    "license": "MIT",
+    "author": "Hiroki Osame <hiroki.osame@gmail.com>",
+    "repository": "privatenumber/tsx",
+    "licenseText": "MIT License\n\nCopyright (c) Hiroki Osame <hiroki.osame@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "@esbuild/linux-x64@0.28.2": {
+    "license": "MIT",
+    "author": "",
+    "repository": "git+https://github.com/evanw/esbuild.git",
+    "licenseText": null
+  }
+};
+
 function main() {
   if (!fs.existsSync(lockfilePath)) {
     console.error('package-lock.json not found. Run npm install first.');
@@ -92,12 +114,13 @@ function main() {
     const name = pkgJson?.name ?? lockEntry.name ?? inferredName;
     const version = pkgJson?.version ?? lockEntry.version ?? 'unknown';
     const license = extractLicenseType(pkgJson, lockEntry);
-    const author = formatAuthor(pkgJson?.author);
-    const repository =
+    const fallback = licenseFallbacks[`${name}@${version}`];
+    const author = formatAuthor(pkgJson?.author) || fallback?.author || '';
+    const repository = (
       typeof pkgJson?.repository === 'string'
         ? pkgJson.repository
-        : pkgJson?.repository?.url ?? pkgJson?.homepage ?? '';
-    const licenseText = findLicenseText(pkgDir);
+        : pkgJson?.repository?.url ?? pkgJson?.homepage ?? '') || fallback?.repository || '';
+    const licenseText = findLicenseText(pkgDir) || fallback?.licenseText || null;
 
     const isDev = Boolean(lockEntry.dev);
     const isDirect = isDev ? directDev.has(name) : directRuntime.has(name);

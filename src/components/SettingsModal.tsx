@@ -214,9 +214,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </button>
             </div>
 
-            <p className="text-xs leading-relaxed text-white/70">
-              1セット60秒のうち、残り 47秒・46秒・45秒・15秒・5秒・4秒・3秒・2秒・1秒 で 200ms、0秒（セット完了時）で 600ms 振動します。
-            </p>
+            <div className="space-y-1.5">
+              <p className="text-xs leading-relaxed text-white/70">
+                1セット60秒のうち、残り 47秒・46秒・45秒・15秒・5秒・4秒・3秒・2秒・1秒 で 200ms、0秒（セット完了時）で 600ms 振動します。
+              </p>
+              <p className="text-xs leading-relaxed text-white/65">
+                ※ iPhoneなど、バイブレーション非対応端末では振動しません。
+              </p>
+            </div>
 
             <label className="flex items-center justify-between gap-4 min-h-[48px] px-4 py-3 rounded-2xl bg-white/5 border border-white/10 cursor-pointer">
               <span className="flex items-center gap-2.5 text-sm font-medium text-white">
@@ -232,6 +237,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </label>
           </section>
         </div>
+
+        <footer className="pt-4 border-t border-white/10 text-center text-xs leading-relaxed text-white/50">
+          <p>ii-KinToreNasuTimer v{__APP_VERSION__}</p>
+          <p>© 八百茄子</p>
+        </footer>
       </section>
     </div>
   );

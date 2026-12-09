@@ -2,7 +2,7 @@
 ii-KinToreNasuTimer - Third-Party Licenses
 ================================================================================
 
-App Version: 0.2.0
+App Version: 1.00
 App License: UNLICENSED (Copyright (c) 2026 八百茄子)
 Total Packages Audited: 396
   - Runtime Dependencies (direct + transitive): 4

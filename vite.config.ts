@@ -6,16 +6,23 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 const rootDir = import.meta.dirname;
+const packageJson = JSON.parse(
+  fs.readFileSync(path.resolve(rootDir, 'package.json'), 'utf-8'),
+) as {version: string};
 
 export default defineConfig(() => {
   return {
     base: './',
+    define: {
+      __APP_VERSION__: JSON.stringify(packageJson.version),
+    },
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [],
+        includeManifestIcons: false,
         manifest: {
           id: './',
           name: 'ii-KinToreNasuTimer',
@@ -48,6 +55,8 @@ export default defineConfig(() => {
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
+          navigateFallback: 'index.html',
+          dontCacheBustURLsMatching: /^assets\/[^/]+-[A-Za-z0-9_-]{8}\./,
           globPatterns: ['**/*.{js,css,html,png,jpg,svg,ico,woff,woff2}'],
           runtimeCaching: [
             {
