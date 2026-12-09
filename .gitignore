@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store
+*.log
+.env*
+
+# AI Studio specific files (do not publish to GitHub)
+.aistudio/
+metadata.json
+bun.lock
